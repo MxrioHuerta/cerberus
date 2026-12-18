@@ -4,8 +4,10 @@ __pycache__/
 .venv/
 venv/
 
-# Local memory store produced by the rag-memory plugin at runtime
-rag-memory/
+# Local memory store produced by the plugin at runtime.
+# Anchored to the repo ROOT on purpose: an unanchored 'rag-memory/' also matched
+# plugins/memory/rag_memory/ and silently kept the plugin itself out of git.
+/rag_memory/
 *.jsonl
 
 # Editor / OS

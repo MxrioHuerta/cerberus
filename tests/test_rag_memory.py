@@ -1,4 +1,4 @@
-"""Smoke tests for the rag-memory provider.
+"""Smoke tests for the rag_memory provider.
 
 Runs the provider standalone: Hermes is not importable from a plain checkout, so the two host
 modules it depends on are stubbed. That keeps the provider honest about its own surface
@@ -56,7 +56,7 @@ def _stub_host() -> None:
 def load_provider(home: Path):
     _stub_host()
     spec = importlib.util.spec_from_file_location(
-        "rag_memory_under_test", REPO / "plugins" / "memory" / "rag-memory" / "__init__.py"
+        "rag_memory_under_test", REPO / "plugins" / "memory" / "rag_memory" / "__init__.py"
     )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
@@ -82,7 +82,7 @@ def main() -> int:
         check("is_available", p.is_available() is True)
         check("config_schema keys", {f["key"] for f in p.get_config_schema()} == {"top_k", "embedding_model", "capture_turns"})
         check("tool schemas", len(p.get_tool_schemas()) == 3)
-        check("store is profile-scoped", str(home / "rag-memory" / "records.jsonl") == str(p._store_path))
+        check("store is profile-scoped", str(home / "rag_memory" / "records.jsonl") == str(p._store_path))
 
         # writes
         check("add stores a note", json.loads(p.handle_tool_call("rag_memory_add", {"content": "El corte de la tarjeta BBVA es el día 22."}))["result"] == "stored")

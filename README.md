@@ -15,7 +15,7 @@ open-source project by Nous Research. I installed it, and everything under `skil
 | Component | Where it comes from |
 |---|---|
 | Agent runtime, tool loop, gateways (WhatsApp/Telegram), provider plumbing | **Hermes Agent** (upstream) |
-| `plugins/memory/rag-memory/` — hybrid RAG memory provider | **mine** — implements the upstream `MemoryProvider` contract |
+| `plugins/memory/rag_memory/` — hybrid RAG memory provider | **mine** — implements the upstream `MemoryProvider` contract |
 | `skills/` — the procedures the assistant follows | **mine** (exported: only skills absent from upstream) |
 | `scripts/` — cron jobs, nightly backups, schedulers, panels | **mine** |
 | `tools/export_public.py`, `tools/pii_scan.py` | **mine** — the export boundary |
@@ -33,13 +33,13 @@ open-source project by Nous Research. I installed it, and everything under `skil
                     │  memory provider contract
                     ▼
         ┌───────────────────────┐
-        │  rag-memory (mine)    │
+        │  rag_memory (mine)    │
         │  hybrid recall:       │
         │   BM25  +  vectors    │   ← local embeddings, no data egress
         │   fused with RRF      │
         └───────────┬───────────┘
                     ▼
-        $HERMES_HOME/rag-memory/records.jsonl   (per profile)
+        $HERMES_HOME/rag_memory/records.jsonl   (per profile)
 
    side systems: Postgres (finance/health) · Google Calendar · cloud VPS · local scripts
 ```

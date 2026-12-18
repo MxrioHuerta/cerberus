@@ -1,0 +1,5 @@
+name: rag_memory
+version: 0.1.0
+description: "RAG memory — hybrid lexical + vector recall over past turns and notes, local-first."
+config_keys:
+  - memory.rag_memory

@@ -1,4 +1,4 @@
-# rag-memory — design notes
+# rag_memory — design notes
 
 ## Why a memory provider and not a fork
 
