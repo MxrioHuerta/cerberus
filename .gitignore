@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local memory store produced by the rag-memory plugin at runtime
+rag-memory/
+*.jsonl
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Never commit credentials, whatever the tooling says
+.env
+.env.*
+auth.json
+*.pem
+*.key

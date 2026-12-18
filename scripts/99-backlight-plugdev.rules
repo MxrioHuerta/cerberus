@@ -1,0 +1,3 @@
+# Cerberus: permitir al usuario (grupo plugdev) controlar el panel sin root.
+# Necesario para el guardián anti burn-in OLED (panel-guard.service).
+SUBSYSTEM=="backlight", KERNEL=="intel_backlight", ACTION=="add|change", GROUP="plugdev", MODE="0664", RUN+="/bin/chgrp plugdev /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power", RUN+="/bin/chmod 0664 /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
