@@ -36,12 +36,23 @@ PATTERNS: List[tuple[str, re.Pattern]] = [
     ("rfc", re.compile(r"\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b")),
     ("mx_phone", re.compile(r"\+?52[\s\-]?1?[\s\-]?\d{3}[\s\-]?\d{3}[\s\-]?\d{4}\b")),
     ("email", re.compile(r"\b[\w\.\-\+]+@[\w\-]+\.[\w\.\-]+\b")),
+    # Cloudflare account / zone ids: 32 lowercase hex chars.
+    ("cloudflare_account_id", re.compile(r"\b[0-9a-f]{32}\b")),
 ]
 
 # Values that are fine in a public repo (documentation placeholders, contact address).
 ALLOWED_LITERALS = {
     "mariohuertaolivares404@gmail.com",   # already published on his CV and portfolio
+    "otra@gmail.com",                      # generic placeholder used in examples
 }
+
+# Redactions applied to exported copies, so the live profile is never edited.
+# (rule label -> placeholder)
+REDACTIONS: dict[str, str] = {
+    "cloudflare_account_id": "<account-id>",
+    "email": "<email-redacted>",
+}
+
 
 MIN_SECRET_VALUE_LEN = 16
 
@@ -110,6 +121,34 @@ def scan_text(text: str, path: str, known: Iterable[tuple[str, str]] = ()) -> Li
             if value and value in line:
                 hits.append(Hit(path, idx, f"known_secret:{label}", _redact(value)))
     return hits
+
+
+def redact(text: str, known: Iterable[tuple[str, str]] = ()) -> tuple[str, list[str]]:
+    """Return ``(clean_text, redactions_applied)``.
+
+    Order matters: known secret values are replaced first, because an opaque key can also look
+    like a plausible email or hex id and must be attributed to its own env var, not the generic
+    placeholder. The exported copy is what gets cleaned — the live profile is never edited.
+    """
+    applied: list[str] = []
+    for label, value in known:
+        if value and value in text:
+            text = text.replace(value, "${" + label.split(":")[-1] + "}")
+            applied.append(f"known_secret:{label}")
+    for rule_label, rx in PATTERNS:
+        placeholder = REDACTIONS.get(rule_label)
+        if not placeholder:
+            continue
+
+        def _sub(m: "re.Match[str]", _pl: str = placeholder, _lbl: str = rule_label) -> str:
+            found = m.group(0)
+            if found in ALLOWED_LITERALS:
+                return found
+            applied.append(f"{_lbl}:{_redact(found)}")
+            return _pl
+
+        text = rx.sub(_sub, text)
+    return text, applied
 
 
 def _redact(value: str) -> str:

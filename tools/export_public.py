@@ -24,16 +24,14 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import filecmp
 import json
 import os
-import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pii_scan import Hit, load_known_secrets, scan_file  # noqa: E402
+from pii_scan import Hit, load_known_secrets, redact, scan_text  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 DEFAULT_HOME = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes"))
@@ -71,6 +69,7 @@ class Report:
     skipped_denied: list[str] = field(default_factory=list)
     blocked: list[tuple[str, list[Hit]]] = field(default_factory=list)
     too_big: list[str] = field(default_factory=list)
+    redacted: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -155,23 +154,33 @@ def main() -> int:
         if size > MAX_FILE_BYTES:
             report.too_big.append(f"{path.relative_to(home)} ({size} B)")
             continue
-        hits = scan_file(path, known)
-        if hits:
-            report.blocked.append((str(path.relative_to(home)), hits))
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            print(f"warning: unreadable, skipped: {path} ({exc})", file=sys.stderr)
             continue
         rel = path.relative_to(home)
+        # Redact first, then re-scan the redacted text: what ships is exactly what was audited.
+        clean, applied = redact(text, known)
+        hits = scan_text(clean, str(rel), known)
+        if hits:
+            report.blocked.append((str(rel), hits))
+            continue
         report.copied.append(str(rel))
+        if applied:
+            report.redacted[str(rel)] = sorted(set(applied))
         if args.write:
             dest = REPO / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if not (dest.exists() and filecmp.cmp(path, dest, shallow=False)):
-                shutil.copy2(path, dest)
+            if not (dest.exists() and dest.read_text(encoding="utf-8", errors="replace") == clean):
+                dest.write_text(clean, encoding="utf-8")
 
     manifest = REPO / "export-manifest.json"
     manifest.write_text(json.dumps({
         "generated_from": str(home),
         "written": args.write,
         "copied": report.copied,
+        "redacted": report.redacted,
         "blocked": [{"path": p, "hits": [str(h) for h in hits]} for p, hits in report.blocked],
         "skipped_upstream": report.skipped_upstream,
         "skipped_denied_count": len(report.skipped_denied),
@@ -184,6 +193,7 @@ def main() -> int:
     print(f"skipped (upstream): {len(report.skipped_upstream)}")
     print(f"skipped (denied)  : {len(report.skipped_denied)}")
     print(f"too big           : {len(report.too_big)}")
+    print(f"redacted on export: {len(report.redacted)}")
     print(f"BLOCKED by scan   : {len(report.blocked)}")
     for path, hits in report.blocked:
         print(f"  - {path}")

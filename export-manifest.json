@@ -11,11 +11,15 @@
     "skills/deal-offer-vetting/references/peripheral-buying.md",
     "skills/deal-offer-vetting/references/travel-package-deals.md",
     "skills/infrastructure/bootable-usb-media/SKILL.md",
+    "skills/infrastructure/cloudflare-pages-deploy/SKILL.md",
     "skills/infrastructure/cloudflare-pages-deploy/references/astro-portfolio-patterns.md",
     "skills/infrastructure/cloudflare-tunnel/SKILL.md",
+    "skills/infrastructure/cloudflare-tunnel/references/cloudflare-pages.md",
+    "skills/infrastructure/google-cloud-cli/SKILL.md",
     "skills/infrastructure/keep-machine-always-on/SKILL.md",
     "skills/infrastructure/laptop-wifi-radio-off/SKILL.md",
     "skills/infrastructure/local-av-device-probe/SKILL.md",
+    "skills/infrastructure/realtime-voice-channels/SKILL.md",
     "skills/infrastructure/realtime-voice-channels/references/channels-and-costs.md",
     "skills/infrastructure/realtime-voice-channels/scripts/check-gemini-live-key.py",
     "skills/infrastructure/wake-word-voice-loop/SKILL.md",
@@ -30,35 +34,26 @@
     "scripts/fin-backup.sh",
     "scripts/panel-guard.py"
   ],
-  "blocked": [
-    {
-      "path": "skills/infrastructure/cloudflare-pages-deploy/SKILL.md",
-      "hits": [
-        "/home/mxrio/.hermes/skills/infrastructure/cloudflare-pages-deploy/SKILL.md:14 [email] mari…com (23 chars)"
-      ]
-    },
-    {
-      "path": "skills/infrastructure/cloudflare-tunnel/references/cloudflare-pages.md",
-      "hits": [
-        "/home/mxrio/.hermes/skills/infrastructure/cloudflare-tunnel/references/cloudflare-pages.md:58 [email] mari…com (23 chars)"
-      ]
-    },
-    {
-      "path": "skills/infrastructure/google-cloud-cli/SKILL.md",
-      "hits": [
-        "/home/mxrio/.hermes/skills/infrastructure/google-cloud-cli/SKILL.md:15 [email] mari…com (23 chars)",
-        "/home/mxrio/.hermes/skills/infrastructure/google-cloud-cli/SKILL.md:75 [email] otra…com (14 chars)",
-        "/home/mxrio/.hermes/skills/infrastructure/google-cloud-cli/SKILL.md:76 [email] otra…com (14 chars)"
-      ]
-    },
-    {
-      "path": "skills/infrastructure/realtime-voice-channels/SKILL.md",
-      "hits": [
-        "/home/mxrio/.hermes/skills/infrastructure/realtime-voice-channels/SKILL.md:215 [known_secret:.env:TALK_ELEVENLABS_MODEL] elev…2_5 (17 chars)",
-        "/home/mxrio/.hermes/skills/infrastructure/realtime-voice-channels/SKILL.md:220 [known_secret:.env:TALK_ELEVENLABS_VOICE_ID] hpp4…1Us (20 chars)"
-      ]
-    }
-  ],
+  "redacted": {
+    "skills/infrastructure/cloudflare-pages-deploy/SKILL.md": [
+      "cloudflare_account_id:2fb9…ea9 (32 chars)",
+      "cloudflare_account_id:a594…685 (32 chars)",
+      "email:mari…com (23 chars)"
+    ],
+    "skills/infrastructure/cloudflare-tunnel/references/cloudflare-pages.md": [
+      "cloudflare_account_id:2fb9…ea9 (32 chars)",
+      "cloudflare_account_id:a594…685 (32 chars)",
+      "email:mari…com (23 chars)"
+    ],
+    "skills/infrastructure/google-cloud-cli/SKILL.md": [
+      "email:mari…com (23 chars)"
+    ],
+    "skills/infrastructure/realtime-voice-channels/SKILL.md": [
+      "known_secret:.env:TALK_ELEVENLABS_MODEL",
+      "known_secret:.env:TALK_ELEVENLABS_VOICE_ID"
+    ]
+  },
+  "blocked": [],
   "skipped_upstream": [
     "skills/apple/apple-notes/SKILL.md",
     "skills/apple/apple-reminders/SKILL.md",
@@ -75,6 +70,7 @@
     "skills/autonomous-ai-agents/hermes-agent/references/credential-vault.md",
     "skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md",
     "skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md",
+    "skills/autonomous-ai-agents/hermes-agent/references/memory-provider-plugins.md",
     "skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
     "skills/autonomous-ai-agents/hermes-agent/references/petdex.md",
     "skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md",
@@ -82,6 +78,7 @@
     "skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md",
     "skills/autonomous-ai-agents/hermes-agent/references/projects-and-folders.md",
     "skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md",
+    "skills/autonomous-ai-agents/hermes-agent/references/publishing-a-sanitized-profile.md",
     "skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md",
     "skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md",
     "skills/autonomous-ai-agents/hermes-agent/references/themes.md",

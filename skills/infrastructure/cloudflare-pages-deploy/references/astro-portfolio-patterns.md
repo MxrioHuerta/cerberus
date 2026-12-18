@@ -38,6 +38,24 @@ Estructura que ya usa el portafolio de Mario en `~/dev/projects/portfolio`.
   primario) debe pasar a `var(--bg)`. Revisa los hexadecimales sueltos antes de dar el tema por bueno;
   en claro quedan texto oscuro sobre fondo oscuro.
 
+## Editar contenido sin romper nada
+
+- **El proyecto NO está en git**: antes de tocar `src/data/site.ts` haz
+  `cp src/data/site.ts src/data/site.ts.bak-$(date +%Y%m%d-%H%M%S)`. No hay commit que deshaga un
+  patch mal aplicado ni una edición a medias.
+- **Las cadenas se repiten entre `es` y `en`**, así que un `patch` anclado en una línea suelta es
+  ambiguo y el tool lo rechaza. Ancla el `old_string` en la línea vecina que **sí** distingue el
+  idioma — el `location:` que acompaña al `role:` sirve, porque la ciudad difiere por idioma — y
+  repite la edición explícitamente en el otro bloque.
+- **Edita siempre los DOS bloques.** Un cambio solo en `es` deja el sitio bilingüe mintiendo, y es
+  el error que más se cuela porque el build no se queja.
+- **Verifica con build + grep, no a ojo**: `npx astro build`, y luego confirma que el texto nuevo
+  aterrizó en ambos idiomas —
+  `grep -o '<fragmento>' dist/index.html dist/en/index.html`. El build pasa aunque hayas olvidado un
+  idioma; el grep es lo único que lo detecta.
+- El CV vive en `public/cv/<Nombre>-CV.pdf` (el build copia `public/` a `dist/`): al regenerarlo,
+  sustitúyelo ahí y vuelve a construir; deja copia del anterior por si el usuario prefiere revertir.
+
 ## Verificación
 
 - Cache-bust siempre: `curl -s "https://mxrio.dev/?cb=$(date +%s)"`. Comprueba `<html lang>` y un
